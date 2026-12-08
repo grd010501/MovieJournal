@@ -416,7 +416,7 @@
    work); the title halves slide apart; the seats photo fades. The opened photo then stays as a sticky background layer,
    darkens a little while the text scrolls over it, and only the text is left. Reduced motion: static layout. */
 .mm-main--bleed { padding-block: 0; }
-.mm-hx-wrap { position: relative; background: var(--ink); color: var(--surface); }
+.mm-hx-wrap { position: relative; background: var(--ink); color: var(--surface); overflow-x: clip; }
 .mm-hx__back { position: sticky; top: 0; z-index: 0; height: 100vh; height: 100dvh; margin-bottom: -100vh; margin-bottom: -100dvh; overflow: hidden; }
 .mm-hx-wrap.is-static .mm-hx__back { position: absolute; left: 0; right: 0; top: 0; height: calc(100vh - var(--mm-nav-h, 72px)); height: calc(100dvh - var(--mm-nav-h, 72px)); margin: 0; }
 .mm-hx__bg { position: absolute; inset: 0; z-index: 0; }
@@ -426,7 +426,8 @@
 .mm-hx__mediaimg { position: absolute; left: 50%; top: 50%; width: 736px; height: 1104px; max-width: none; transform: translate(-50%, -50%); transform-origin: center; will-change: transform; }
 .mm-hx__tint { position: absolute; inset: 0; background: var(--ink); opacity: 0.62; }
 .mm-hx { position: relative; z-index: 1; height: calc(100vh - var(--mm-nav-h, 72px)); height: calc(100dvh - var(--mm-nav-h, 72px)); color: var(--surface); }
-.mm-hx__stage { position: absolute; inset: 0; }
+/* The title halves and the meta line slide up to 180vw sideways. Without this clip the page gets wider than the screen and mobile browsers zoom out to fit it. */
+.mm-hx__stage { position: absolute; inset: 0; overflow: hidden; }
 .mm-hx__titlewrap { position: absolute; inset: 0; z-index: 2; display: flex; align-items: center; justify-content: center; padding-inline: var(--space-20); pointer-events: none; }
 .mm-hx__title { text-align: center; font: var(--text-heading-3-46); line-height: 1.04; letter-spacing: -0.02em; color: var(--surface); }
 @media (min-width: 1024px) and (max-width: 1279.98px) { .mm-hx__title { font: var(--text-heading-3-50); line-height: 1.06; } }
@@ -484,7 +485,7 @@
 /* rating input */
 .mm-rate { display: flex; gap: var(--space-2); border: 0; padding: 0; margin: 0; min-width: 0; }
 .mm-rate legend { float: none; width: auto; padding: 0; margin: 0 0 var(--space-8); font: var(--text-link-14); }
-.mm-rate__row { display: flex; align-items: center; gap: var(--space-2); }
+.mm-rate__row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); }
 .mm-rate label { position: relative; display: inline-flex; padding: var(--space-8); line-height: 0; cursor: pointer; }
 .mm-rate input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
 .mm-rate .mm-star { width: 28px; height: 28px; transition: fill 150ms var(--ease-standard), stroke 150ms var(--ease-standard); transition-delay: calc(var(--k) * 45ms); }
